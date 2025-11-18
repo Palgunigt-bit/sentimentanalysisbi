@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amazon Review Sentiment Analysis</title>
+    <style>
+        body { font-family: Arial; text-align: center; margin-top: 100px; background-color: #f4f4f9; }
+        textarea { width: 60%; height: 120px; font-size: 16px; padding: 10px; border-radius: 8px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; background-color: #0078D7; color: white; border: none; border-radius: 6px; cursor: pointer; }
+        button:hover { background-color: #005fa3; }
+        h1 { color: #333; }
+        .result { margin-top: 30px; font-size: 20px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <h1>Amazon Product Review Sentiment Analysis</h1>
+
+    <form action="/analyze" method="POST">
+        <textarea name="review_text" placeholder="Enter your product review here..."></textarea><br><br>
+        <button type="submit">Analyze Sentiment</button>
+    </form>
+
+    {% if sentiment %}
+    <div class="result">
+        <p><strong>Review:</strong> {{ review }}</p>
+        <p><strong>Predicted Sentiment:</strong> {{ sentiment }}</p>
+    </div>
+    {% endif %}
+</body>
+</html>
